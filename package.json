@@ -1,0 +1,9 @@
+{
+  "name": "snow-ops",
+  "private": true,
+  "description": "Snow removal back office. Apps Script API plus an offline driver app.",
+  "scripts": {
+    "build": "node scripts/build-logic.js && node scripts/make-icons.js",
+    "test": "node scripts/build-logic.js && node --test test/*.test.js"
+  }
+}

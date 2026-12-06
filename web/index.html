@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>
+    // Relative assets stay in this page's directory.
+    // GitHub Pages serves the app at /Snow-ops/ (capital S). A lowercase path would 404.
+    (function () {
+      var path = location.pathname || '/';
+      if (/\/index\.html$/i.test(path)) path = path.replace(/index\.html$/i, '');
+      if (path.slice(-1) !== '/') path += '/';
+      var base = document.createElement('base');
+      base.href = path;
+      document.head.appendChild(base);
+    })();
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0e141b">
+  <title>Snow Ops</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <section id="view-setup" class="gate" hidden></section>
+  <section id="view-pin" class="gate" hidden></section>
+  <section id="view-driver" class="driver-shell" hidden>
+    <header id="driver-bar" class="topbar"></header>
+    <div class="driver-stage">
+      <div id="map"></div>
+      <p id="map-note" hidden>Map image unavailable. Pins and the truck still show.</p>
+      <aside id="arrival" class="arrival"></aside>
+    </div>
+    <nav id="driver-nav"></nav>
+  </section>
+  <section id="view-office" class="office-shell" hidden>
+    <div id="office-root"></div>
+  </section>
+  <div id="sheet" class="sheet" hidden>
+    <div id="sheet-panel" class="panel"></div>
+  </div>
+  <div id="toast" hidden></div>
+  <input id="photo-input" type="file" accept="image/*" capture="environment" hidden>
+  <script src="config.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/map-view.js"></script>
+  <script src="js/driver.js"></script>
+  <script src="js/office.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
